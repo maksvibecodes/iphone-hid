@@ -18,7 +18,7 @@ Daemon (build first: ./setup.sh)
 One phone (PHONE = registered name, UDID, Bluetooth address, or "-" for the only one)
   iphone PHONE connect                   open the Bluetooth link from the Mac (after the first pairing)
   iphone PHONE shot [--out f.png] [--max 900]
-  iphone PHONE ocr [--json] [--langs en-US,uk-UA]    text lines: center x, center y (0..1 from the top left), text
+  iphone PHONE ocr [--json] [--langs en-US,es-ES]    text lines: center x, center y (0..1 from the top left), text
   iphone PHONE tap X Y                   tap a screen fraction
   iphone PHONE tap --text Next [--exact] [--nth N] [--expect TEXT] [--verify change|gone|none]
   iphone PHONE find TEXT | wait TEXT [--gone] [--timeout S]

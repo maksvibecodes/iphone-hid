@@ -7,8 +7,8 @@ Learned on an iPhone X (iOS 16), XR (iOS 18) and 11 Pro (iOS 26). Read before wr
   macOS update up to 45 s.
 - A locked or sleeping phone gives no frame. A linked phone stays awake: the daemon presses Control every 20 s.
 - While the Mac reads the screen, iOS shows 9:41 in the status bar and apps can tell that the screen is being recorded.
-- OCR reads English by default. Other languages: `./iphone a1 ocr --langs en-US,uk-UA`; for `do`, set
-  `IPHONE_HID_LANGS=en-US,uk-UA`.
+- OCR reads English by default. Other languages: `./iphone a1 ocr --langs en-US,es-ES`; for `do`, set
+  `IPHONE_HID_LANGS=en-US,es-ES`.
 - OCR merges neighbours on one line ("Following For You") and misses icons without text. For icons use `shot` and a position.
 - Several phones with the same name: `./iphone a1 bindcap` finds the right screen by opening and closing Spotlight on it.
   Before anything that matters, check on the screen itself which phone or account this is.

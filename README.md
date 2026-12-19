@@ -1,49 +1,55 @@
 # iphone-hid
 
-Керування своїми айфонами з Mac: Claude Code бачить екран, читає текст, тапає, свайпає, друкує й відкриває застосунки.
-Без джейлбрейку, без Developer Mode і без додаткового заліза.
+Control your own iPhones from a Mac. Claude Code sees the screen, reads the text, taps, swipes, types and opens apps.
+No jailbreak, no Developer Mode, no extra hardware.
 
-Для айфона Mac виглядає як звичайна Bluetooth-клавіатура з мишею. Екран іде кабелем USB, текст на ньому розпізнає сам Mac.
+To the iPhone, the Mac looks like an ordinary Bluetooth keyboard and mouse. The screen comes over the USB cable, and the Mac
+reads the text on it locally.
 
-## Як поставити
+## Install
 
-Відкрий Claude Code і встав, підставивши посилання на цю репку:
+Open Claude Code and paste:
 
-> Встанови мені <посилання на репку>: склонуй, прочитай CLAUDE.md і docs/SETUP.md та проведи мене через налаштування до кінця.
+> Install https://github.com/maksvibecodes/iphone-hid for me: clone it, read CLAUDE.md and docs/SETUP.md, and walk me through the setup to the end.
 
-Claude зробить усе на Mac. Від тебе потрібні лише кроки, які дозволяє тільки людина:
+Claude does the work on the Mac. You do the steps only a person can:
 
-1. **На телефоні:** розблокувати, натиснути «Trust» і ввести код телефона.
-2. **На телефоні:** увімкнути AssistiveTouch (Settings → Accessibility → Touch → AssistiveTouch).
-3. **На Mac:** дозволити застосунку «iPhone HID» Bluetooth і Camera. Camera потрібна саме для екрана айфона по USB.
-4. **На телефоні:** один раз вибрати цей Mac у Settings → Bluetooth.
+1. **On the phone:** unlock it, tap Trust and enter its passcode.
+2. **On the phone:** turn on AssistiveTouch (Settings > Accessibility > Touch > AssistiveTouch).
+3. **On the Mac:** allow Bluetooth and Camera for "iPhone HID". Camera is how macOS labels the iPhone's screen over USB; the
+   Mac's own camera is not used.
+4. **On the phone:** pick this Mac once in Settings > Bluetooth.
 
-## Що потрібно
+Without Claude Code, follow [docs/SETUP.md](docs/SETUP.md) yourself.
 
-- Mac з macOS 15 або новішою, Homebrew і Command Line Tools (`xcode-select --install`).
-- Айфон і кабель USB, який передає дані. Перевірено на iOS 16 і 26; на iOS 18 працюють екран і клавіатура, а тапи ще не перевірені.
-- Кілька телефонів одночасно теж працюють, перевірено до п'яти. Краще дати їм різні імена (Settings → General → About → Name).
+## Requirements
 
-Якщо твій особистий айфон теж підключається до цього Mac, скажи про це Claude на початку. Він додасть його в список
-заборонених, і програма ніколи його не торкнеться.
+- A Mac with macOS 15 or newer, [Homebrew](https://brew.sh) and the Command Line Tools (`xcode-select --install`).
+- An iPhone and a USB cable that carries data. Tested on iOS 16 and 26. On iOS 18 the screen and keyboard work; taps are
+  not confirmed yet.
+- Several phones at once work too, tested with up to five. Give them different names (Settings > General > About > Name).
 
-## Як користуватись
+If your personal iPhone is ever plugged into the same Mac, tell Claude at the start. It goes on a deny list, and the tool
+never touches it.
 
-Просто проси Claude Code у цій теці: «відкрий Settings на a1 і скажи, яка там версія iOS». Або сам у терміналі:
+## Use
+
+Ask Claude Code in this folder, for example: "open Settings on a1 and tell me the iOS version". Or use the terminal:
 
 ```bash
-./iphone doctor                         # що працює і що робити далі
-./iphone a1 connect                     # підключитись до телефона a1
-./iphone a1 ocr                         # текст на екрані
-./iphone a1 tap --text General          # натиснути на текст
+./iphone doctor                         # what works and what to do next
+./iphone a1 connect                     # connect to the phone named a1
+./iphone a1 ocr                         # text on the screen
+./iphone a1 tap --text General          # tap a text
 ./iphone a1 do open:Settings "wait:General" "at:General"
-./iphone help                           # усі команди
+./iphone help                           # every command
 ```
 
-## Що варто знати
+## Good to know
 
-- **Дані лишаються на Mac.** Імена телефонів, скріншоти й журнал лежать у `~/Library/Application Support/iphone-hid`, а не
-  в репці. Сама програма нічого не надсилає в інтернет. Але те, що Claude читає з екрана, потрапляє в його розмову.
-- **Підключений телефон не засинає.** Коли закінчив: `./iphone daemon stop`.
-- **Приватні функції macOS.** Bluetooth-частина тримається на них, тож після оновлення macOS може зламатись.
-- **Правила застосунків.** Багато соцмереж забороняють автоматизацію й можуть заблокувати акаунт.
+- **Your data stays on the Mac.** Phone names, screenshots and the log live in `~/Library/Application Support/iphone-hid`, not
+  in this repo. The tool itself sends nothing to the internet, but what Claude reads from the screen becomes part of its
+  conversation.
+- **A connected phone does not auto-lock.** When you are done: `./iphone daemon stop`.
+- **It relies on private macOS APIs** for Bluetooth, so a macOS update can break it.
+- **App rules apply.** Many social networks forbid automation and may block an account for it.
