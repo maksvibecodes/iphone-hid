@@ -1,0 +1,6 @@
+#!/bin/sh
+# ./iphone help
+d="$(cd "$(dirname "$0")" && pwd)"
+py="$d/.venv/bin/python"
+[ -x "$py" ] || py=python3
+exec "$py" "$d/iphone_hid.py" "$@"

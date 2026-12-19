@@ -1,0 +1,18 @@
+build/
+.venv/
+__pycache__/
+.DS_Store
+# runtime state belongs in ~/Library/Application Support/iphone-hid, never here: it names your phones
+phones.json
+deny.json
+known.json
+pointer.json
+*.log
+*.png
+*.jpg
+*.jpeg
+*.mov
+*.mp4
+.env*
+CLAUDE.local.md
+.claude/settings.local.json
